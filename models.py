@@ -3,11 +3,13 @@ from django.utils.translation import gettext_lazy as _
 
 from core.model_utils import DynamicChoiceField
 
+from core.model_utils import AbstractSiteChild
+
 class LinkType(models.TextChoices):
     TRANSLATION = "translation", _("Translation")
 
-class JournalLink(models.Model):
-    
+class JournalLink(AbstractSiteChild, models.Model):
+    SITE_LOOKUP_KEY = "parent__journal"
 
     parent = models.ForeignKey(
         "hydra.LinkedJournals",
