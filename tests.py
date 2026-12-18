@@ -180,8 +180,12 @@ class HydraViewsTest(LinkedJournalsTestCase):
         with mock.patch(
             "plugins.hydra.utils.distribute_articles",
             return_value=results,
-        ):
+        ), mock.patch("plugins.hydra.views.redirect") as redirect:
             views.hydra_jump_url(request, self.article.pk)
+
+        redirect.assert_called_once_with(
+            "hydra_jump_url", article_id=self.article.pk,
+        )
 
         self.assertTrue(
             core_models.WorkflowLog.objects.filter(
