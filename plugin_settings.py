@@ -10,7 +10,7 @@ AUTHOR = 'Open Library of Humanities'
 VERSION = '0.2.0'
 SHORT_NAME = 'hydra'
 MANAGER_URL = 'hydra_index'
-JANEWAY_VERSION = '1.8.0'
+JANEWAY_VERSION = '1.9.0'
 
 # Workflow Settings
 IS_WORKFLOW_PLUGIN = True
