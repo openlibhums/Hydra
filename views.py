@@ -176,6 +176,28 @@ def distribute_articles_view(request, article_id):
     if not results:
         return JsonResponse({"status": "No linked journals found"}, status=200)
 
+    results = []
+
+    for journal in journals:
+        try:
+            call_command(
+                "copy_articles",
+                article.journal.code,
+                journal_code=journal.code,
+                article=article.pk,
+            )
+            results.append({
+                "journal": journal.code,
+                "status": "success",
+            })
+        except Exception as e:
+            results.append({
+                "journal": journal.code,
+                "status": "error",
+                "message": str(e),
+            })
+
+
     return JsonResponse({
         "article_id": article.pk,
         "source_journal": article.journal.code,
